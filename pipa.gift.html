@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Gift Generator</title>
+<style>
+  body {
+    background-color: #bfe7ff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 380px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+  }
+  input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 7px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  button {
+    background-color: #4da6ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #3399ff;
+  }
+  #result {
+    margin-top: 20px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.6s ease-in;
+    text-align: left;
+  }
+  #copyBtn {
+    margin-top: 10px;
+    display: none;
+    background-color: #ff9933;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎁 Ultimate Gift Generator</h1>
+
+  <input id="age" type="number" placeholder="Age">
+  <select id="gender">
+    <option value="">Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Non-binary</option>
+    <option>Prefer not to say</option>
+  </select>
+  <input id="hobby" placeholder="Hobby (e.g., gaming, art)">
+  <input id="job" placeholder="Job (e.g., teacher, engineer)">
+
+  <button onclick="generateGift()">Generate Gift 🎉</button>
+  <div id="result"></div>
+  <button id="copyBtn" onclick="copyGifts()">📋 Copy Gifts</button>
+</div>
+
+<script>
+function generateGift() {
+  const age = parseInt(document.getElementById('age').value);
+  const gender = document.getElementById('gender').value.toLowerCase();
+  const hobby = document.getElementById('hobby').value.toLowerCase();
+  const job = document.getElementById('job').value.toLowerCase();
+
+  let gifts = [];
+
+  // Age-based
+  if(!isNaN(age)) {
+    if(age < 13) gifts.push('🎲 a fun LEGO set','🧸 a colorful toy','🐻 a cute plushie');
+    else if(age < 18) gifts.push('🎧 gaming accessories','🎒 a trendy backpack','🎮 cool headphones');
+    else if(age < 30) gifts.push('📱 a stylish gadget','🖼 desk decor','🎟 a fun experience voucher');
+    else if(age < 50) gifts.push('⌚ a high-quality accessory','🕯 a relaxing candle set','🍫 a gourmet gift box');
+    else gifts.push('💝 something meaningful','🛋 a cozy blanket','📜 a personalized keepsake');
+  }
+
+  // Hobby-based
+  if(hobby.includes('game')) gifts.push('🎮 a new video game','🕹 gaming controller','👕 game merch');
+  if(hobby.includes('art')) gifts.push('🖌 sketchbook','🎨 painting supplies','✏️ creative workshop');
+  if(hobby.includes('music')) gifts.push('🎵 headphones','🔊 a portable speaker','🎹 music lessons');
+  if(hobby.includes('sport')) gifts.push('🏀 sports gear','⌚ fitness tracker','💪 gym class pass');
+  if(hobby.includes('read')) gifts.push('📚 a book','📖 e-reader','🏷 bookstore gift card');
+
+  // Job-based
+  if(job.includes('teacher')) gifts.push('📒 personalized planner','✏️ fun classroom supplies');
+  if(job.includes('engineer')) gifts.push('🛠 desk gadget','🔧 cool toolkit');
+  if(job.includes('student')) gifts.push('📓 study planner','🎒 backpack','✏️ stationery set');
+  if(job.includes('office')) gifts.push('🖱 ergonomic mouse','📁 desk organizer');
+
+  // Gender twist
+  if(gender === 'female') gifts.push('🧣 a cute scarf','💍 jewelry piece');
+  if(gender === 'male') gifts.push('⌚ a cool watch','🪒 grooming kit');
+
+  // Fallback
+  if(gifts.length === 0) gifts.push('🎁 a thoughtful personalized gift');
+
+  // Pick 3 random gifts
+  const selected = [];
+  while(selected.length < 3 && gifts.length > 0) {
+    const index = Math.floor(Math.random() * gifts.length);
+    selected.push(gifts.splice(index,1)[0]);
+  }
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = '🎁 Gift Ideas:<br>- ' + selected.join('<br>- ');
+  resultDiv.style.opacity = '1';
+
+  document.getElementById('copyBtn').style.display = 'block';
+}
+
+// Copy button function
+function copyGifts() {
+  const text = document.getElementById('result').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Gifts copied to clipboard!');
+  });
+}
+</script>
+
+</body>
+</html>
